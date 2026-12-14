@@ -15,6 +15,7 @@ haohow123 的網頁與桌面 app 共用的設計規則。目前使用的專案�
 - 多個區塊並排的頁面用 Grid，其餘（單一卡片、外殼、區塊內部、工具列）用 Flex。
 - HTML 屬性、CSS 或瀏覽器內建功能做得到的，不用 JS 模擬。
 - 減少動態效果逐條處理（`motion-safe:` / `motion-reduce:`），不用全域的 `animation-duration: 0.01ms`。
+- 疊在圖片上的區塊設 `scheme-dark` 並重新指定 `color`，裡面照常用角色，不直接寫白字或黑色漸層。
 - 完整規則和理由在 `node_modules/@haohow123/design-language/DESIGN.md`。
 <!-- 速查:結束 -->
 
@@ -60,6 +61,13 @@ shadcn 的角色（`background`、`primary`、`muted`、`border`、`ring`…）�
 - 自己的元件要蓋過它時，淺色和深色寫同一個角色（`bg-slot dark:bg-slot`）。這是唯一允許為顏色寫 `dark:` 的情況。
 - 不能寫出淺色和深色用不同角色的 `dark:`。需要兩個主題不一樣，就是缺一個角色，到 design-language 加。
 - 哪天因為別的原因要改某個 `components/ui/` 的檔案，順手把它顏色的 `dark:` 換成角色。
+
+### 疊在圖片上的內容
+
+橫幅這類底下是圖片的區塊，不管主題是淺是深，上面的字都要用深色主題的顏色才讀得到。不要為它直接寫白字或黑色漸層，也不需要替顏色檢查開例外：
+
+- 在那個區塊設 `scheme-dark`（CSS 的 `color-scheme: dark`），裡面照常用角色：`text-foreground`、`from-page/55`。
+- 設了 `color-scheme` 的元素要重新指定會繼承的顏色（至少 `color`）。`light-dark()` 是在算出值的時候決定的，從外層繼承下來的顏色已經是外層主題的結果，不會跟著變。
 
 ### 對比
 
