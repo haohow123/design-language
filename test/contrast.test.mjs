@@ -35,7 +35,7 @@ for (const theme of ["light", "dark"]) {
     it("實心按鈕和已選取的填色，上面的字至少 4.5:1", () => {
       atLeast(4.5, color("on-brand"), color("brand"), "--on-brand 在 --brand 上")
       atLeast(4.5, color("on-danger-solid"), color("danger-solid"), "--on-danger-solid 在 --danger-solid 上")
-      atLeast(4.5, color("page"), color("highlight"), "--page 在 --highlight 上（已選取）")
+      atLeast(4.5, color("on-highlight"), color("highlight"), "--on-highlight 在 --highlight 上（已選取）")
     })
   })
 }
