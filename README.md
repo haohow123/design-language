@@ -45,6 +45,12 @@ npm install github:haohow123/design-language#v0.2.2
 npx design-check-colors src
 ```
 
+瀏覽器頁面如果有 `<meta name="theme-color">`，檢查它的色碼有沒有跟 `tokens.css` 的 `page` 一致：
+
+```sh
+npx design-check-theme-color index.html
+```
+
 ## 建議：讓 agent 自動看到規則和新版本
 
 規則寫在文件裡，agent 不一定會去讀；套件鎖定了版本，也沒有人會記得通知每個專案有新版。建議在專案裡加一個 Claude Code 的 hook 同時解決這兩件事：agent 第一次改畫面檔時，把 `DESIGN.md` 的速查交給它，並順便比對專案裝的版本和這個 repo 最新的標籤。

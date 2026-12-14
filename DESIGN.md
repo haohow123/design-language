@@ -80,6 +80,7 @@ shadcn 的角色（`background`、`primary`、`muted`、`border`、`ring`…）�
 - 用 `<meta name="color-scheme">` 當唯一的開關：`light dark` 是跟隨系統，`light` 或 `dark` 是指定。`tokens.css` 會把它對應到 CSS 的 `color-scheme`，所有 `light-dark()` 的顏色、原生控制項、捲軸都跟著走。
 - 要在畫面出現前套用已存的選擇，避免閃一下：瀏覽器頁面用 `<head>` 裡一小段同步的 script 讀 localStorage；桌面 app 由設定檔在載入時寫入。
 - 使用者選了跟系統目前相同的主題，也照樣存。系統之後自動切換時不能把它清掉，不然就沒辦法固定主題。
+- 瀏覽器頁面的 `<meta name="theme-color">`（瀏覽器工具列的顏色）要等於 `page`，淺色和深色各一個，用 `media` 區分。`media` 只會跟隨系統，所以使用者指定外觀時，套用外觀的那段 script 要一併把它更新成指定主題的值，回到「系統」時還原。色碼寫在 HTML 裡，`design-check-colors` 掃不到，用 `design-check-theme-color index.html` 檢查它有沒有跟 `tokens.css` 一致。桌面 app 沒有這個 meta，對應的是視窗底色。
 - 切換鈕的位置：有設定頁就放設定頁；沒有設定頁的單頁工具才放頁首。
 - 選項順序目前是「淺色、深色、系統」，跟 Android、Chrome、shadcn、Tailwind 文件一致。
 

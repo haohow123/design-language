@@ -16,7 +16,8 @@
     "./palette": "./lib/palette.mjs"
   },
   "bin": {
-    "design-check-colors": "bin/check-colors.mjs"
+    "design-check-colors": "bin/check-colors.mjs",
+    "design-check-theme-color": "bin/check-theme-color.mjs"
   },
   "files": ["tokens.css", "surfaces.css", "fonts.css", "DESIGN.md", "bin", "lib"],
   "scripts": {
