@@ -7,7 +7,8 @@ import { join } from "node:path"
 import { after, it } from "node:test"
 import { fileURLToPath } from "node:url"
 
-const hook = fileURLToPath(new URL("../hooks/design-reminder.mjs", import.meta.url))
+const hook = fileURLToPath(new URL("../examples/design-reminder.mjs", import.meta.url))
+const packageDir = fileURLToPath(new URL("..", import.meta.url))
 const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"))
 const temp = mkdtempSync(join(tmpdir(), "design-language-test-"))
 after(() => rmSync(temp, { recursive: true, force: true }))
@@ -24,7 +25,7 @@ function remoteWithTags(name, tags) {
 const sameVersionOnly = remoteWithTags("current", [`v${version}`, "v0.0.1", "not-a-version"])
 
 function run(file_path, { session = randomUUID(), remote = sameVersionOnly } = {}) {
-  const result = spawnSync(process.execPath, [hook], {
+  const result = spawnSync(process.execPath, [hook, packageDir], {
     input: JSON.stringify({ session_id: session, tool_input: { file_path } }),
     encoding: "utf8",
     env: { ...process.env, DESIGN_LANGUAGE_REMOTE: remote },
@@ -62,4 +63,10 @@ it("查不到標籤（沒網路、網址壞了）照樣給規則，不提新版"
   const context = run("/repos/app/src/App.tsx", { remote: join(temp, "does-not-exist") })
   assert.match(context, /顏色只用 `tokens\.css` 的角色/)
   assert.doesNotMatch(context, /有新版/)
+})
+
+it("套件不出貨 hook", () => {
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"))
+  assert.equal(pkg.files.some((entry) => /hook|example/i.test(entry)), false)
+  assert.equal(JSON.stringify(pkg.exports).includes("example"), false)
 })

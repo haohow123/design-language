@@ -13,14 +13,13 @@ haohow123 的網頁與桌面 app 共用的設計語言：顏色 token、表面�
 | `fonts.css` | 匯入打包的 Noto Sans TC 和 Oxanium |
 | `DESIGN.md` | token 表達不了的規則和理由 |
 | `bin/check-colors.mjs` | 檢查元件裡有沒有直接寫顏色 |
-| `hooks/design-reminder.mjs` | Claude Code 的 hook：改畫面檔時自動帶出 `DESIGN.md` 的速查，並提醒有沒有新版 |
 
 ## 在專案裡使用
 
 需要 Tailwind CSS v4。
 
 ```sh
-npm install github:haohow123/design-language#v0.1.2
+npm install github:haohow123/design-language#v0.2.0
 ```
 
 在專案的 CSS 入口：
@@ -46,7 +45,16 @@ npm install github:haohow123/design-language#v0.1.2
 npx design-check-colors src
 ```
 
-讓 Claude Code 在改畫面時自動看到規則，在專案的 `.claude/settings.json` 加：
+## 建議：讓 agent 自動看到規則和新版本
+
+規則寫在文件裡，agent 不一定會去讀；套件鎖定了版本，也沒有人會記得通知每個專案有新版。建議在專案裡加一個 Claude Code 的 hook 同時解決這兩件事：agent 第一次改畫面檔時，把 `DESIGN.md` 的速查交給它，並順便比對專案裝的版本和這個 repo 最新的標籤。
+
+**這個套件不出貨 hook，hook 要放在專案自己的 repo 裡。** hook 會在你的電腦上執行，它輸出的文字會直接進到 agent 的上下文；指向 `node_modules` 裡的檔案，等於讓套件的每次升級都能改掉這兩件事，而且不會出現在專案的差異裡。放在專案裡，它的每一行都經過專案自己的審核。
+
+做法：
+
+1. 把 [`examples/design-reminder.mjs`](https://github.com/haohow123/design-language/blob/main/examples/design-reminder.mjs) 複製到專案的 `.claude/hooks/design-reminder.mjs`，讀過一遍，照專案的需要改（例如哪些路徑算畫面檔）。
+2. 在專案的 `.claude/settings.json` 接上，並把套件安裝的位置當參數傳進去：
 
 ```json
 {
@@ -54,16 +62,27 @@ npx design-check-colors src
     "PreToolUse": [
       {
         "matcher": "Edit|Write",
-        "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/node_modules/@haohow123/design-language/hooks/design-reminder.mjs\"" }]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/design-reminder.mjs\" \"$CLAUDE_PROJECT_DIR/node_modules/@haohow123/design-language\""
+          }
+        ]
       }
     ]
   }
 }
 ```
 
-如果專案的 `package.json` 不在 repo 根目錄，把路徑改成實際的 `node_modules` 位置。
+如果專案的 `package.json` 不在 repo 根目錄，第二個路徑改成實際的 `node_modules` 位置。
 
-這個 hook 也會順便檢查有沒有新版：它用 `git ls-remote` 讀這個 repo 的標籤，比專案裝的版本新就請 agent 告訴你，並附上發版說明的連結。每個 session 只查一次，查不到（沒有網路、沒有 git）就略過。
+範例做的事：
+
+- 只在 `src/` 底下的 `.tsx`、`.css` 被修改時出聲，每個 session 一次。
+- 從裝好的套件讀 `DESIGN.md` 的速查段落，交給 agent。這段文字仍然來自套件，所以升級套件時要看一下速查有沒有變。
+- 用 `git ls-remote` 讀這個 repo 的標籤，比專案裝的版本新就請 agent 告訴你，並附上發版說明的連結。沒有網路、沒有 git 或 4 秒內沒回應就略過，規則照常送出。
+
+之後範例有更新，不會自動進到你的專案；發版說明會寫出範例改了什麼，要不要跟著改由專案決定。
 
 ## 開發
 
@@ -71,7 +90,7 @@ npx design-check-colors src
 npm test
 ```
 
-測試不需要先安裝套件。它檢查兩個主題的對比、顏色檢查的規則、以及 hook 的輸出。
+測試不需要先安裝套件。它檢查兩個主題的對比、顏色檢查的規則、範例 hook 的輸出，以及套件沒有把 hook 出貨出去。
 
 ## 版本
 

@@ -3,6 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
+const packageDir = process.argv[2]
 const input = JSON.parse(readFileSync(0, "utf8"))
 const file = (input.tool_input?.file_path ?? "").replaceAll("\\", "/")
 if (!/\/src\/.*\.(tsx|css)$/.test(file) || file.includes("/node_modules/")) process.exit(0)
@@ -11,7 +12,7 @@ const marker = join(tmpdir(), `design-language-reminder-${input.session_id}`)
 if (existsSync(marker)) process.exit(0)
 writeFileSync(marker, "")
 
-const design = readFileSync(new URL("../DESIGN.md", import.meta.url), "utf8")
+const design = readFileSync(join(packageDir, "DESIGN.md"), "utf8")
 const rules = /<!-- 速查:開始 -->\n([\s\S]*?)\n<!-- 速查:結束 -->/.exec(design)?.[1]
 if (!rules) process.exit(0)
 
@@ -23,8 +24,8 @@ const newer = (a, b) => {
 }
 
 function updateNotice() {
-  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"))
-  const remote = process.env.DESIGN_LANGUAGE_REMOTE ?? pkg.repository.url
+  const pkg = JSON.parse(readFileSync(join(packageDir, "package.json"), "utf8"))
+  const remote = process.env.DESIGN_LANGUAGE_REMOTE ?? "https://github.com/haohow123/design-language.git"
   const result = spawnSync("git", ["ls-remote", "--tags", remote], { encoding: "utf8", timeout: 4000 })
   if (result.status !== 0) return ""
   const latest = [...result.stdout.matchAll(/refs\/tags\/v(\d+\.\d+\.\d+)$/gm)].map((m) => m[1]).reduce((best, v) => (newer(v, best) ? v : best), pkg.version)
