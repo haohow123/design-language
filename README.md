@@ -19,7 +19,7 @@ haohow123 的網頁與桌面 app 共用的設計語言：顏色 token、表面�
 需要 Tailwind CSS v4。
 
 ```sh
-npm install github:haohow123/design-language#v0.2.1
+npm install github:haohow123/design-language#v0.2.2
 ```
 
 在專案的 CSS 入口：
