@@ -65,6 +65,22 @@ it("查不到標籤（沒網路、網址壞了）照樣給規則，不提新版"
   assert.doesNotMatch(context, /有新版/)
 })
 
+it("套件還沒安裝（剛 clone 完）就安靜結束，裝好之後同一個 session 仍然會提醒", () => {
+  const session = randomUUID()
+  const input = JSON.stringify({ session_id: session, tool_input: { file_path: "/repos/app/src/App.tsx" } })
+  const env = { ...process.env, DESIGN_LANGUAGE_REMOTE: sameVersionOnly }
+  for (const args of [[hook, join(temp, "not-installed")], [hook]]) {
+    const missing = spawnSync(process.execPath, args, { input, encoding: "utf8", env })
+    assert.deepEqual([missing.status, missing.stdout, missing.stderr], [0, "", ""])
+  }
+  assert.match(run("/repos/app/src/App.tsx", { session }), /顏色只用/)
+})
+
+it("輸入不是 JSON 就安靜結束", () => {
+  const result = spawnSync(process.execPath, [hook, packageDir], { input: "not json", encoding: "utf8" })
+  assert.deepEqual([result.status, result.stdout, result.stderr], [0, "", ""])
+})
+
 it("套件不出貨 hook", () => {
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"))
   assert.equal(pkg.files.some((entry) => /hook|example/i.test(entry)), false)
