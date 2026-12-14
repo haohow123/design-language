@@ -19,7 +19,7 @@
     color-scheme: light;
   }
 
-  --page: light-dark(#dde2f6, #141833);
+  --page: light-dark(#dde2f6, #0d1026);
   --panel: light-dark(#f8f9ff, #1d2246);
   --slot: light-dark(#eceffb, #272e5c);
   --hover: light-dark(#e3e8fb, #2e3670);
