@@ -24,12 +24,14 @@
   --slot: light-dark(#eceffb, #272e5c);
   --hover: light-dark(#e3e8fb, #2e3670);
   --overlay: light-dark(#f8f9ff, #232a55);
+  --scrim: light-dark(#171c44, #05060f);
   --rim: light-dark(#b4bce6, #3b4482);
   --rim-strong: light-dark(#5560b0, #7480cc);
 
   --text: light-dark(#171c44, #eceefb);
   --text-dim: light-dark(#4a5285, #a3a9d6);
   --highlight: light-dark(#2c3594, #f2b544);
+  --on-highlight: var(--page);
 
   --brand: #f2b544;
   --on-brand: #241a05;
@@ -78,6 +80,8 @@
   --color-rim-strong: var(--rim-strong);
   --color-dim: var(--text-dim);
   --color-highlight: var(--highlight);
+  --color-on-highlight: var(--on-highlight);
+  --color-scrim: var(--scrim);
   --color-brand: var(--brand);
   --color-on-brand: var(--on-brand);
   --color-success: var(--success);

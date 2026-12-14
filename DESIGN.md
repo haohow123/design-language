@@ -6,15 +6,16 @@ haohow123 的網頁與桌面 app 共用的設計規則。目前使用的專案�
 
 <!-- 速查:開始 -->
 - 顏色只用 `tokens.css` 的角色（`text-warning`、`bg-brand`、`border-rim`…），元件裡不直接寫 Tailwind 色票或色碼。缺角色就到 design-language 加，不要在專案裡自己定。
-- 淺色、深色、跟隨系統三種都要能用。顏色用 `light-dark()` 的 token 切換，不在元件裡為顏色寫 `dark:`。
+- 淺色、深色、跟隨系統三種都要能用。顏色用 `light-dark()` 的 token 切換，不在元件裡為顏色寫 `dark:`；唯一的例外是蓋過 shadcn 元件自帶的 `dark:`，這時淺色和深色寫同一個角色（`bg-slot dark:bg-slot`）。
 - 金色（`brand`）只當填色，不當文字顏色。要強調文字、圖示、框線用 `highlight`。
-- 焦點用外框，已選取用實心填色。兩者不能長得一樣。
+- 焦點用外框，已選取用實心填色（`bg-highlight text-on-highlight`）。兩者不能長得一樣。
 - 選項 2 到 4 個而且文字短，用並排的三選一切換（原生 radio），不用下拉選單。
-- 破壞性動作用確認視窗（AlertDialog），其他浮層用 Dialog。
+- 破壞性動作用確認視窗（AlertDialog），其他浮層用 Dialog。對話框後面壓暗的那層用 `bg-scrim/30`，不用 `bg-black`。
 - 錯誤訊息寫「發生什麼」加「下一步怎麼做」，用繁體中文、短句。
 - 多個區塊並排的頁面用 Grid，其餘（單一卡片、外殼、區塊內部、工具列）用 Flex。
 - HTML 屬性、CSS 或瀏覽器內建功能做得到的，不用 JS 模擬。
 - 減少動態效果逐條處理（`motion-safe:` / `motion-reduce:`），不用全域的 `animation-duration: 0.01ms`。
+- 疊在圖片上的區塊設 `scheme-dark` 並重新指定 `color`，裡面照常用角色，不直接寫白字或黑色漸層。
 - 完整規則和理由在 `node_modules/@haohow123/design-language/DESIGN.md`。
 <!-- 速查:結束 -->
 
@@ -29,10 +30,11 @@ haohow123 的網頁與桌面 app 共用的設計規則。目前使用的專案�
 | `slot` | 輸入格、次要按鈕的底 |
 | `hover` | 滑過、展開中的列 |
 | `overlay` | 浮層（選單、對話框） |
+| `scrim` | 對話框後面壓暗頁面的那一層，搭配透明度用（`bg-scrim/30`） |
 | `rim` | 一般邊框、分隔線 |
 | `rim-strong` | 輸入格和勾選框的框線（需要 3:1） |
 | `text`、`text-dim` | 主要文字、次要文字 |
-| `highlight` | 強調：文字、圖示、連結底線、焦點框、已選取的填色 |
+| `highlight`、`on-highlight` | 強調：文字、圖示、連結底線、焦點框、已選取的填色，以及填色上面的字 |
 | `brand`、`on-brand` | 金色實心按鈕和上面的字 |
 | `success`、`warning`、`info`、`danger` | 狀態：成功、警告、進行中或提示、錯誤 |
 | `danger-solid`、`on-danger-solid` | 確認刪除這類實心紅色按鈕 |
@@ -50,6 +52,22 @@ shadcn 的角色（`background`、`primary`、`muted`、`border`、`ring`…）�
 - 一行文字：`text-warning`。
 - 提示條、狀態標籤：`border-warning/40 bg-warning/15 text-warning`。`tokens.css` 的測試保證文字在自己 15% 的底色上有 4.5:1。
 - 不要為了深色另外寫一組。token 自己會切換。
+
+### shadcn 元件自帶的 `dark:`
+
+用 shadcn 指令加進專案的元件（`components/ui/`）出廠時帶著 `dark:bg-input/30` 這類 class，因為 shadcn 預設的深色輸入框底色跟淺色不同。這些檔案是專案自己的原始碼，但改得越多，之後用 `shadcn add --diff` 跟上游比對就越吵。
+
+- 不為了這條規則去整批清掉 `components/ui/` 裡的 `dark:`。
+- 自己的元件要蓋過它時，淺色和深色寫同一個角色（`bg-slot dark:bg-slot`）。這是唯一允許為顏色寫 `dark:` 的情況。
+- 不能寫出淺色和深色用不同角色的 `dark:`。需要兩個主題不一樣，就是缺一個角色，到 design-language 加。
+- 哪天因為別的原因要改某個 `components/ui/` 的檔案，順手把它顏色的 `dark:` 換成角色。
+
+### 疊在圖片上的內容
+
+橫幅這類底下是圖片的區塊，不管主題是淺是深，上面的字都要用深色主題的顏色才讀得到。不要為它直接寫白字或黑色漸層，也不需要替顏色檢查開例外：
+
+- 在那個區塊設 `scheme-dark`（CSS 的 `color-scheme: dark`），裡面照常用角色：`text-foreground`、`from-page/55`。
+- 設了 `color-scheme` 的元素要重新指定會繼承的顏色（至少 `color`）。`light-dark()` 是在算出值的時候決定的，從外層繼承下來的顏色已經是外層主題的結果，不會跟著變。
 
 ### 對比
 
