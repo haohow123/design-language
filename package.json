@@ -1,6 +1,6 @@
 {
   "name": "@haohow123/design-language",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "description": "Shared colour tokens, surfaces, fonts and design rules for haohow123's web and desktop apps",
   "license": "MIT",
@@ -16,7 +16,8 @@
     "./palette": "./lib/palette.mjs"
   },
   "bin": {
-    "design-check-colors": "bin/check-colors.mjs"
+    "design-check-colors": "bin/check-colors.mjs",
+    "design-check-theme-color": "bin/check-theme-color.mjs"
   },
   "files": ["tokens.css", "surfaces.css", "fonts.css", "DESIGN.md", "bin", "lib"],
   "scripts": {

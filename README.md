@@ -19,7 +19,7 @@ haohow123 的網頁與桌面 app 共用的設計語言：顏色 token、表面�
 需要 Tailwind CSS v4。
 
 ```sh
-npm install github:haohow123/design-language#v0.2.1
+npm install github:haohow123/design-language#v0.2.2
 ```
 
 在專案的 CSS 入口：
@@ -43,6 +43,12 @@ npm install github:haohow123/design-language#v0.2.1
 
 ```sh
 npx design-check-colors src
+```
+
+瀏覽器頁面如果有 `<meta name="theme-color">`，檢查它的色碼有沒有跟 `tokens.css` 的 `page` 一致：
+
+```sh
+npx design-check-theme-color index.html
 ```
 
 ## 建議：讓 agent 自動看到規則和新版本
