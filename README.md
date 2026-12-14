@@ -19,7 +19,7 @@ haohow123 的網頁與桌面 app 共用的設計語言：顏色 token、表面�
 需要 Tailwind CSS v4。
 
 ```sh
-npm install github:haohow123/design-language#v0.2.0
+npm install github:haohow123/design-language#v0.2.1
 ```
 
 在專案的 CSS 入口：
@@ -81,6 +81,7 @@ npx design-check-colors src
 - 只在 `src/` 底下的 `.tsx`、`.css` 被修改時出聲，每個 session 一次。
 - 從裝好的套件讀 `DESIGN.md` 的速查段落，交給 agent。這段文字仍然來自套件，所以升級套件時要看一下速查有沒有變。
 - 用 `git ls-remote` 讀這個 repo 的標籤，比專案裝的版本新就請 agent 告訴你，並附上發版說明的連結。沒有網路、沒有 git 或 4 秒內沒回應就略過，規則照常送出。
+- 套件還沒安裝（剛 clone 完還沒跑 `npm install`）或輸入讀不懂時安靜結束，不會讓每次編輯都跳錯誤。
 
 之後範例有更新，不會自動進到你的專案；發版說明會寫出範例改了什麼，要不要跟著改由專案決定。
 
