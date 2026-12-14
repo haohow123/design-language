@@ -32,6 +32,18 @@ for (const theme of ["light", "dark"]) {
       for (const surface of SURFACES) atLeast(3, color("rim-strong"), color(surface), `--rim-strong 在 --${surface} 上`)
     })
 
+    it("shadcn 輸入框的框線（border-input）對每種表面至少 3:1", () => {
+      for (const surface of SURFACES) atLeast(3, color("border-color-input"), color(surface), `border-input 在 --${surface} 上`)
+    })
+
+    it("shadcn 輸入框在深色下自己的底色（input 30%）上，框線至少 3:1、文字至少 4.5:1", () => {
+      for (const surface of ["page", "panel"]) {
+        const fill = mix(color("input"), color(surface), 0.3)
+        atLeast(3, color("border-color-input"), fill, `border-input 在 ${surface} 的輸入框底色上`)
+        for (const role of ["text", "text-dim"]) atLeast(4.5, color(role), fill, `--${role} 在 ${surface} 的輸入框底色上`)
+      }
+    })
+
     it("實心按鈕和已選取的填色，上面的字至少 4.5:1", () => {
       atLeast(4.5, color("on-brand"), color("brand"), "--on-brand 在 --brand 上")
       atLeast(4.5, color("on-danger-solid"), color("danger-solid"), "--on-danger-solid 在 --danger-solid 上")

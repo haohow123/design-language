@@ -61,6 +61,7 @@ shadcn 的角色（`background`、`primary`、`muted`、`border`、`ring`…）�
 - 自己的元件要蓋過它時，淺色和深色寫同一個角色（`bg-slot dark:bg-slot`）。這是唯一允許為顏色寫 `dark:` 的情況。
 - 不能寫出淺色和深色用不同角色的 `dark:`。需要兩個主題不一樣，就是缺一個角色，到 design-language 加。
 - 哪天因為別的原因要改某個 `components/ui/` 的檔案，順手把它顏色的 `dark:` 換成角色。
+- shadcn 的 `border-input` 在這裡指向 `rim-strong`，所以 Input、Textarea、Select、Checkbox 不用改就有 3:1 的框線；`bg-input`（深色輸入框的淡底色）仍然是 `rim`。副作用：shadcn 的外框按鈕（outline）在深色下也用 `border-input`，框線會比淺色下明顯。
 
 ### 疊在圖片上的內容
 
