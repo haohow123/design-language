@@ -19,25 +19,25 @@
     color-scheme: light;
   }
 
-  --page: light-dark(#dde2f6, #0d1026);
-  --panel: light-dark(#f8f9ff, #1d2246);
-  --slot: light-dark(#eceffb, #272e5c);
-  --hover: light-dark(#e3e8fb, #2e3670);
-  --overlay: light-dark(#f8f9ff, #232a55);
-  --scrim: light-dark(#171c44, #05060f);
-  --rim: light-dark(#b4bce6, #3b4482);
-  --rim-strong: light-dark(#5560b0, #7480cc);
+  --page: light-dark(#f5f1ec, #15110e);
+  --panel: light-dark(#ffffff, #221c17);
+  --slot: light-dark(#f8f5f1, #2c241e);
+  --hover: light-dark(#f1ebe4, #362c24);
+  --overlay: light-dark(#ffffff, #28211b);
+  --scrim: light-dark(#26190f, #060403);
+  --rim: light-dark(#e3d8cc, #4a3e34);
+  --rim-strong: light-dark(#8c7a6a, #8f7d6e);
 
-  --text: light-dark(#171c44, #eceefb);
-  --text-dim: light-dark(#4a5285, #a3a9d6);
-  --highlight: light-dark(#2c3594, #f2b544);
+  --text: light-dark(#26190f, #f6f0ea);
+  --text-dim: light-dark(#5f5048, #c4b6a9);
+  --highlight: light-dark(#b2470c, #ffa053);
   --on-highlight: var(--page);
 
-  --brand: #f2b544;
-  --on-brand: #241a05;
+  --brand: #ff8a2a;
+  --on-brand: #2b1200;
 
   --success: light-dark(#075a40, #5fd3b0);
-  --warning: light-dark(#7a4b00, #f2b544);
+  --warning: light-dark(#6e5600, #f5d75a);
   --info: light-dark(#1b5598, #8ab4ff);
   --danger: light-dark(#a01a32, #ff8a98);
   --danger-solid: #dc2626;
