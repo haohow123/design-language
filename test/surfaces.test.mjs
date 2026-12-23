@@ -10,3 +10,9 @@ it("面板不在自己的範圍外畫東西，邊緣才對得齊同一欄的其�
   assert.deepEqual(shadows.filter((shadow) => !shadow.trim().startsWith("inset")), [])
   assert.doesNotMatch(panel, /outline/)
 })
+
+it("輸入格的焦點框是不透明的，而且元件寫了 outline-none 也還在", () => {
+  const focus = /\.slot:focus-within \{([^}]*)\}/.exec(css)[1]
+  assert.match(focus, /box-shadow:[^;]*0 0 0 2px var\(--highlight\);/)
+  assert.doesNotMatch(focus, /outline/)
+})

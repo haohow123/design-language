@@ -3,7 +3,13 @@ import { readFileSync } from "node:fs"
 import { describe, it } from "node:test"
 import { contrast, mix, readTokens } from "../lib/contrast.mjs"
 
-const tokens = readTokens(readFileSync(new URL("../tokens.css", import.meta.url), "utf8"))
+const css = readFileSync(new URL("../tokens.css", import.meta.url), "utf8")
+const tokens = readTokens(css)
+const textTint = (name) => {
+  const percent = new RegExp(`--${name}: color-mix\\(in srgb, var\\(--text\\) (\\d+)%, transparent\\);`).exec(css)?.[1]
+  assert.ok(percent, `tokens.css 的 --${name} 要是文字色的淡底`)
+  return Number(percent) / 100
+}
 const SURFACES = ["page", "panel", "slot", "hover", "overlay"]
 const TEXT_ROLES = ["text", "text-dim", "highlight", "success", "warning", "info", "danger"]
 const STATUS_ROLES = ["success", "warning", "info", "danger"]
@@ -45,9 +51,29 @@ for (const theme of ["light", "dark"]) {
     })
 
     it("實心按鈕和已選取的填色，上面的字至少 4.5:1", () => {
-      atLeast(4.5, color("on-brand"), color("brand"), "--on-brand 在 --brand 上")
+      for (const fill of ["brand", "brand-hover"]) atLeast(4.5, color("on-brand"), color(fill), `--on-brand 在 --${fill} 上`)
+      atLeast(4.5, color("on-selected"), color("selected"), "--on-selected 在 --selected 上")
       atLeast(4.5, color("on-danger-solid"), color("danger-solid"), "--on-danger-solid 在 --danger-solid 上")
-      atLeast(4.5, color("on-highlight"), color("highlight"), "--on-highlight 在 --highlight 上（已選取）")
+      atLeast(4.5, color("on-highlight"), color("highlight"), "--on-highlight 在 --highlight 上")
+    })
+
+    it("主要按鈕的框線對每種表面至少 3:1", () => {
+      for (const surface of SURFACES) atLeast(3, color("brand-rim"), color(surface), `--brand-rim 在 --${surface} 上`)
+    })
+
+    it("已選取的填色對切換鈕的底至少 3:1", () => {
+      atLeast(3, color("selected"), color("slot"), "--selected 在 --slot 上")
+    })
+
+    it("次要按鈕平常和滑過時，上面的字對每種表面至少 4.5:1，而且滑過時更明顯", () => {
+      for (const name of ["secondary", "secondary-hover"]) {
+        for (const surface of SURFACES) atLeast(4.5, color("text"), mix(color("text"), color(surface), textTint(name)), `--text 在 ${surface} 的 --${name} 上`)
+      }
+      assert.ok(textTint("secondary-hover") > textTint("secondary"))
+    })
+
+    it("步驟數字（大字）壓在色塊上至少 3:1", () => {
+      atLeast(3, color("text"), color("step-band"), "--text 在 --step-band 上")
     })
   })
 }
