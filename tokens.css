@@ -134,7 +134,23 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+@utility bg-selected {
+  @media (forced-colors: active) {
+    --selected: Highlight;
+    --on-selected: HighlightText;
+    --highlight: CanvasText;
+    --ring: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
 @layer base {
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 2px solid Highlight !important;
+      outline-offset: 2px;
+    }
+  }
   ::selection {
     background: color-mix(in oklab, var(--selected) 45%, transparent);
     color: var(--text);

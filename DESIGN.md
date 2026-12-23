@@ -10,6 +10,7 @@ haohow123 的網頁與桌面 app 共用的設計規則。目前使用的專案�
 - 橘色只給主要按鈕：`border-brand-rim bg-brand text-on-brand hover:bg-brand-hover`，不當文字顏色。要強調文字、連結底線用藍色的 `highlight`。
 - 焦點用外框，已選取用實心填色（`bg-selected text-on-selected`）。外框要不透明（`outline-2 outline-offset-2 outline-highlight`），兩者不能長得一樣。
 - 按完會留下狀態的（切換鈕、勾選框）是選取，用藍色的 `selected`；做完就結束的是按鈕。已選取不用橘色，也不用淡底。
+- 狀態不能只靠底色或陰影表示，Windows 的對比佈景主題會把兩者都拿掉。已選取用 `bg-selected`、焦點用 `:focus-visible`，design-language 已經處理好；自己做的狀態要另外加框線、圖示或文字。
 - 次要按鈕用 `bg-secondary hover:bg-secondary-hover`，不用 `bg-slot`：`slot` 跟頁面同色，按鈕會看不見。`secondary`、`muted` 已經是半透明，不要再加透明度（`bg-muted/50`）。
 - 選項 2 到 4 個而且文字短，用並排的三選一切換（原生 radio），不用下拉選單。
 - 破壞性動作用確認視窗（AlertDialog），其他浮層用 Dialog。對話框後面壓暗的那層用 `bg-scrim/30`，不用 `bg-black`。
@@ -115,6 +116,9 @@ shadcn 的角色（`background`、`primary`、`muted`、`border`、`ring`…）�
 - **切換鈕是選取，不是按鈕。** 看按完之後留下什麼：會一直顯示目前的值，就是選取（切換鈕、勾選框、開關）；做完就結束，就是按鈕（下載、儲存）。選了立刻生效的也算選取，例如切換外觀。
   - 已選取不用橘色。橘色表示「按這裡」，選中的格子用橘色會跟主要按鈕長得一樣；深色的 `brand` 對切換鈕的底也不到 3:1，要加上框線才看得清楚，那就完全是主要按鈕了。
   - 已選取用實心，不用淡底加框。那是狀態標籤的畫法，而且 15% 的淡底對切換鈕的底不到 1.5:1，看不出選了哪個。
+- **對比佈景主題（`forced-colors`）。** 使用者開啟 Windows 的對比佈景主題時，瀏覽器會把顏色換成系統的顏色，並拿掉底色和 `box-shadow`。`tokens.css` 處理了兩件事，元件不用另外寫：
+  - `bg-selected` 改用系統的反白色（`Highlight`、`HighlightText`）。同時設了 `forced-color-adjust: none`，因為瀏覽器會在文字後面墊一塊頁面底色，深色下會蓋住字。這個問題從 `getComputedStyle` 看不出來，要看截圖。
+  - 有焦點的元素都畫 `outline`。平常用 `box-shadow` 畫的焦點框在這個模式下會消失。
 - **選項少就並排。** 2 到 4 個短選項用並排切換，一眼看得到全部選項，一次點擊就完成。5 個以上或選項文字長才用下拉選單。並排切換用原生的 radio 做，方向鍵和表單行為都是瀏覽器給的。
 - **確認視窗。** 會刪除資料、改到系統、或無法復原的動作，用 AlertDialog，並寫出會發生什麼。其他浮層用 Dialog。
 - **兩條程式路徑，使用者只看到一個概念。** 實作上有兩種做法時，把實作統一，不要把兩個選項丟給使用者選。
