@@ -83,6 +83,7 @@
   --color-panel: var(--panel);
   --color-slot: var(--slot);
   --color-hover: var(--hover);
+  --color-overlay: var(--overlay);
   --color-rim: var(--rim);
   --color-rim-strong: var(--rim-strong);
   --color-dim: var(--text-dim);
