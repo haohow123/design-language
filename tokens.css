@@ -19,28 +19,34 @@
     color-scheme: light;
   }
 
-  --page: light-dark(#f5f1ec, #15110e);
-  --panel: light-dark(#ffffff, #221c17);
-  --slot: light-dark(#f8f5f1, #2c241e);
-  --hover: light-dark(#f1ebe4, #362c24);
-  --overlay: light-dark(#ffffff, #28211b);
-  --scrim: light-dark(#26190f, #060403);
-  --rim: light-dark(#e3d8cc, #4a3e34);
-  --rim-strong: light-dark(#8c7a6a, #8f7d6e);
+  --page: light-dark(#fef9f1, #2a1b47);
+  --panel: light-dark(#fef3e6, #35264f);
+  --slot: light-dark(#fef9f1, #2a1b47);
+  --hover: light-dark(#fde8d0, #43345a);
+  --overlay: light-dark(#fef3e6, #35264f);
+  --scrim: light-dark(#180e01, #0d0718);
+  --rim: light-dark(#e7dccf, #493b5e);
+  --rim-strong: light-dark(#7f7568, #a497a2);
 
-  --text: light-dark(#26190f, #f6f0ea);
-  --text-dim: light-dark(#5f5048, #c4b6a9);
-  --highlight: light-dark(#b2470c, #ffa053);
+  --text: light-dark(#180e01, #fef3e6);
+  --text-dim: light-dark(#52473a, #ccc0c0);
+  --highlight: light-dark(#086492, #40b9f5);
   --on-highlight: var(--page);
 
-  --brand: #ff8a2a;
-  --on-brand: #2b1200;
+  --selected: light-dark(#0779bb, #0b75af);
+  --on-selected: light-dark(#ffffff, #fef3e6);
+  --step-band: light-dark(#a1d8ef, #077fbb);
 
-  --success: light-dark(#075a40, #5fd3b0);
+  --brand: light-dark(#c94a00, #633d3d);
+  --brand-hover: light-dark(#b04100, #754637);
+  --brand-rim: light-dark(#c94a00, #ec8209);
+  --on-brand: light-dark(#ffffff, #fef3e6);
+
+  --success: light-dark(#066c4a, #0ac285);
   --warning: light-dark(#6e5600, #f5d75a);
-  --info: light-dark(#1b5598, #8ab4ff);
+  --info: light-dark(#086492, #40b9f5);
   --danger: light-dark(#a01a32, #ff8a98);
-  --danger-solid: #dc2626;
+  --danger-solid: light-dark(#a01a32, #dc2626);
   --on-danger-solid: #ffffff;
 
   --background: var(--page);
@@ -51,9 +57,10 @@
   --popover-foreground: var(--text);
   --primary: var(--brand);
   --primary-foreground: var(--on-brand);
-  --secondary: var(--slot);
+  --secondary: color-mix(in srgb, var(--text) 10%, transparent);
+  --secondary-hover: color-mix(in srgb, var(--text) 18%, transparent);
   --secondary-foreground: var(--text);
-  --muted: var(--slot);
+  --muted: var(--secondary);
   --muted-foreground: var(--text-dim);
   --accent: var(--hover);
   --accent-foreground: var(--text);
@@ -63,7 +70,7 @@
   --ring: var(--highlight);
   --radius: 0.5rem;
 
-  accent-color: var(--highlight);
+  accent-color: var(--selected);
   scrollbar-color: var(--rim-strong) var(--page);
 }
 
@@ -82,7 +89,12 @@
   --color-highlight: var(--highlight);
   --color-on-highlight: var(--on-highlight);
   --color-scrim: var(--scrim);
+  --color-selected: var(--selected);
+  --color-on-selected: var(--on-selected);
+  --color-step-band: var(--step-band);
   --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-rim: var(--brand-rim);
   --color-on-brand: var(--on-brand);
   --color-success: var(--success);
   --color-warning: var(--warning);
@@ -100,6 +112,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -122,7 +135,7 @@
 
 @layer base {
   ::selection {
-    background: color-mix(in oklab, var(--brand) 45%, transparent);
+    background: color-mix(in oklab, var(--selected) 45%, transparent);
     color: var(--text);
   }
 }
