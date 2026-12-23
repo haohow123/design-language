@@ -14,6 +14,16 @@ const SURFACES = ["page", "panel", "slot", "hover", "overlay"]
 const TEXT_ROLES = ["text", "text-dim", "highlight", "success", "warning", "info", "danger"]
 const STATUS_ROLES = ["success", "warning", "info", "danger"]
 
+it("DESIGN.md 角色表的每個顏色角色都有對應的 Tailwind class", () => {
+  const design = readFileSync(new URL("../DESIGN.md", import.meta.url), "utf8")
+  const table = design.slice(design.indexOf("### 角色"), design.indexOf("### 兩個主題"))
+  const roles = [...table.matchAll(/^\| (`[^|]+) \|/gm)].flatMap(([, cell]) => [...cell.matchAll(/`([a-z-]+)`/g)].map(([, role]) => role))
+  assert.ok(roles.length > 20)
+  const renamed = { text: "foreground", "text-dim": "dim" }
+  const missing = roles.filter((role) => !css.includes(`--color-${renamed[role] ?? role}:`))
+  assert.deepEqual(missing, [])
+})
+
 for (const theme of ["light", "dark"]) {
   const color = (name) => {
     assert.ok(tokens[name], `tokens.css 找不到 --${name}`)
