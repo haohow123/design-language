@@ -7,7 +7,8 @@ haohow123 的網頁與桌面 app 共用的設計規則。目前使用的專案�
 <!-- 速查:開始 -->
 - 顏色只用 `tokens.css` 的角色（`text-warning`、`bg-brand`、`border-rim`…），元件裡不直接寫 Tailwind 色票或色碼。缺角色就到 design-language 加，不要在專案裡自己定。
 - 淺色、深色、跟隨系統三種都要能用。顏色用 `light-dark()` 的 token 切換，不在元件裡為顏色寫 `dark:`；唯一的例外是蓋過 shadcn 元件自帶的 `dark:`，這時淺色和深色寫同一個角色（`bg-slot dark:bg-slot`）。
-- 橘色只給主要按鈕：`border-brand-rim bg-brand text-on-brand hover:bg-brand-hover`，不當文字顏色。要強調文字、連結底線用藍色的 `highlight`。
+- 填滿的橘色只給主要按鈕：`border-brand-rim bg-brand text-on-brand hover:bg-brand-hover`。橘色不當文字顏色；要強調文字、連結底線用藍色的 `highlight`。
+- 橘色的線（`border-brand-rim`）只用在兩處：主要按鈕的框線，和面板裡區塊小標題左邊的標記線（`border-l-4 border-brand-rim pl-2 text-sm font-semibold`，字維持一般文字色）。面板標題、對話框標題、表單的群組標題、清單裡的分類不加。
 - 焦點用外框，已選取用實心填色（`bg-selected text-on-selected`）。外框要不透明（`outline-2 outline-offset-2 outline-highlight`），兩者不能長得一樣。
 - 按完會留下狀態的（切換鈕、勾選框）是選取，用藍色的 `selected`；做完就結束的是按鈕。已選取不用橘色，也不用淡底。
 - 狀態不能只靠底色或陰影表示，Windows 的對比佈景主題會把兩者都拿掉。已選取用 `bg-selected`、焦點用 `:focus-visible`，design-language 已經處理好；自己做的狀態要另外加框線、圖示或文字。
@@ -41,7 +42,8 @@ haohow123 的網頁與桌面 app 共用的設計規則。目前使用的專案�
 | `highlight`、`on-highlight` | 強調：文字、連結底線、焦點框，以及拿它當填色時上面的字 |
 | `selected`、`on-selected` | 已選取的填色（切換鈕、勾選框）和上面的字 |
 | `step-band` | 步驟數字下半部的色塊，數字本身用 `text` |
-| `brand`、`brand-hover`、`brand-rim`、`on-brand` | 主要按鈕的底、滑過時的底、框線、上面的字 |
+| `brand`、`brand-hover`、`on-brand` | 橘色當填色：主要按鈕的底、滑過時的底、上面的字。只給主要按鈕 |
+| `brand-rim` | 橘色當線：在每種表面上都至少 3:1。用在主要按鈕的框線，和區塊小標題的標記線。不當文字，也不當填色 |
 | `success`、`warning`、`info`、`danger` | 狀態：成功、警告、進行中或提示、錯誤 |
 | `danger-solid`、`on-danger-solid` | 確認刪除這類實心紅色按鈕 |
 
@@ -49,7 +51,11 @@ shadcn 的角色（`background`、`primary`、`muted`、`border`、`ring`…）�
 
 ### 兩個主題是同一套，不是兩套
 
-淺色是米白底，深色是深紫底。兩邊的分工相同：橘色表示「按這裡」，只給主要按鈕；藍色表示「目前在這裡」，給已選取、焦點、連結和強調文字。連結是例外：它是藍色，但按下去會做事，所以要保留底線。
+淺色是米白底，深色是深紫底。兩邊的分工相同：橘色是主色，藍色表示「目前在這裡」，給已選取、焦點、連結和強調文字。連結是例外：它是藍色，但按下去會做事，所以要保留底線。
+
+橘色有兩種畫法，意思不同。填滿的橘色表示「按這裡」，只給主要按鈕。橘色的線用來標出邊界：主要按鈕的框線，和區塊小標題左邊的標記線。線沒有框也沒有底，不會被看成按鈕。橘色不當文字顏色。
+
+標記線只在一個面板裡有兩個以上區塊時，加在區塊的小標題上。面板標題、對話框標題、表單的群組標題、清單裡的分類不加：到處都有線，就標不出區塊了。
 
 主要按鈕的畫法兩邊不一樣。淺色是深橘實心配白字；深色是橘色框線加淡橘底。亮橘實心只能配深色字，在深紫底上不協調；橘色壓深到能配白字又會變紅、跟刪除按鈕混淆，所以深色用框線帶出橘色。這是 `brand-rim` 要跟 `brand` 分開的原因：深色的 `brand` 單獨看是偏褐的底色，不能拿來當文字、框線或勾選框的顏色。
 
@@ -63,6 +69,7 @@ shadcn 的角色（`background`、`primary`、`muted`、`border`、`ring`…）�
 
 - 一行文字：`text-warning`。
 - 提示條、狀態標籤：`border-warning/40 bg-warning/15 text-warning`。`tokens.css` 的測試保證文字在自己 15% 的底色上有 4.5:1，但只保證疊在 `page` 和 `panel` 上，不要放在 `hover` 上。
+- 「今天」「進行中」這類標示用 `info`，不用 `success`。`success` 只表示成功。
 - 不要為了深色另外寫一組。token 自己會切換。
 
 ### shadcn 元件自帶的 `dark:`
