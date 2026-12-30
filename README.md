@@ -105,6 +105,31 @@ npx design-check-theme-color index.html
 
 更新：發版說明會寫出這個檔案有沒有改。有改就重新複製一次；因為專案那份沒有加自己的內容，直接蓋掉即可。
 
+## 建議：搭配使用的 skill
+
+這些 skill 由別人維護，這個 repo 不複製它們的內容，只列出要啟用哪些。寫在專案的 `.claude/settings.json`，每個在這個專案工作的人和 agent 才會用到同一套：
+
+```json
+{
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": true,
+    "modern-web-guidance@googlechrome": true
+  },
+  "extraKnownMarketplaces": {
+    "googlechrome": {
+      "source": { "source": "github", "repo": "GoogleChrome/modern-web-guidance" }
+    }
+  }
+}
+```
+
+| skill | 用在哪 |
+|---|---|
+| `frontend-design` | `ui-ux-designer` 會預先載入它。沒裝也能用，agent 會在回覆開頭說明 |
+| `modern-web-guidance` | `DESIGN.md` 要求 HTML、CSS、瀏覽器內建功能優先於 JS，寫之前用它查現在的做法 |
+
+個人電腦上另外裝的 skill（例如 `shadcn`、`web-design-guidelines`）可以照用，但它們跟 `DESIGN.md` 衝突時以 `DESIGN.md` 為準。
+
 ## 開發
 
 ```sh
