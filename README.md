@@ -91,6 +91,20 @@ npx design-check-theme-color index.html
 
 之後範例有更新，不會自動進到你的專案；發版說明會寫出範例改了什麼，要不要跟著改由專案決定。
 
+## 建議：共用的 ui-ux-designer
+
+使用這個套件的專案用同一個設計 agent，設計意見才會是同一套標準。它只能讀檔：改畫面前請它提案，改完請它對照截圖檢查。
+
+跟 hook 一樣，**這個套件不出貨 agent，定義要放在專案自己的 repo 裡**，升級套件不會悄悄改掉它說的話。
+
+安裝：
+
+1. 把 [`examples/ui-ux-designer.md`](https://github.com/haohow123/design-language/blob/main/examples/ui-ux-designer.md) 複製到專案的 `.claude/agents/ui-ux-designer.md`，原樣 commit，不要在裡面加專案的內容。
+2. 專案自己的限制寫在專案的 `CLAUDE.md`，或 `CLAUDE.md` 指到的文件：視窗或畫面的大小、支援的瀏覽器、以前的 UI 決定記在哪、頁面和元件放在哪。agent 會去讀。
+3. 專案原本有自己的設計 agent（例如 `ui-designer.md`）：把裡面專案專屬的限制搬到第 2 步的地方，再刪掉舊檔，並把 `CLAUDE.md`、hook 裡提到舊名字的地方改成 `ui-ux-designer`。
+
+更新：發版說明會寫出這個檔案有沒有改。有改就重新複製一次；因為專案那份沒有加自己的內容，直接蓋掉即可。
+
 ## 開發
 
 ```sh
