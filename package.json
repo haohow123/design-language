@@ -2,7 +2,7 @@
   "name": "@haohow123/design-language",
   "version": "0.7.0",
   "private": true,
-  "description": "Shared colour tokens, surfaces, fonts and design rules for haohow123's web and desktop apps",
+  "description": "Design system for haohow123's web and desktop apps: colour tokens, surfaces, fonts, design rules and (planned) shared React components",
   "license": "MIT",
   "repository": {
     "type": "git",

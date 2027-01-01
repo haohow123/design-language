@@ -1,6 +1,8 @@
 # design-language
 
-haohow123 的網頁與桌面 app 共用的設計語言：顏色 token、表面樣式、字體，以及寫成文件的設計規則。
+haohow123 的網頁與桌面 app 共用的 design system：顏色 token、表面樣式、字體、兩個專案共用的 React 元件，以及寫成文件的設計規則。
+
+元件還沒有寫，第一批的計畫在 [issue #22](https://github.com/haohow123/design-language/issues/22)。在那之前這個套件只有樣式和規則。
 
 目前使用的專案：[windows-discord-reminders](https://github.com/haohow123/windows-discord-reminders)、[beanfun-launcher](https://github.com/haohow123/beanfun-launcher)。
 
