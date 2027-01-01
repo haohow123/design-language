@@ -1,6 +1,6 @@
 # design-language
 
-共用的設計語言：`tokens.css`、`surfaces.css`、`fonts.css`、`DESIGN.md`。用法寫在 README，規則寫在 DESIGN.md，修改前先讀這兩份。本檔只記錄在這個 repo 工作時要遵守的規則。每條規則後面註明有沒有自動檢查。
+共用的 design system：樣式（`tokens.css`、`surfaces.css`、`fonts.css`）、兩個專案共用的 React 元件（`components/`，第一批還沒寫，計畫在 issue #22）、規則（`DESIGN.md`）。repo 和套件的名稱還是 design-language。用法寫在 README，規則寫在 DESIGN.md，修改前先讀這兩份。本檔只記錄在這個 repo 工作時要遵守的規則。每條規則後面註明有沒有自動檢查。
 
 ## 這個 repo 的原則
 - 顏色、字體、圓角的值只存在 `tokens.css`。`DESIGN.md` 不重複寫色碼，只寫角色的用途和理由。（無自動檢查）
@@ -9,12 +9,19 @@
 - 規則能寫成檢查的就寫成檢查，放在 `lib/` 並附測試；只有檢查不了的才只寫在 `DESIGN.md`。（無自動檢查）
 - `DESIGN.md` 裡「速查」兩個標記之間的內容，會被各專案自己的 hook 原樣送給在那個專案裡改畫面的 agent。改這一段等於改所有專案裡 agent 的行為，審核時要當成程式碼看，不是當成文件看。保持簡短、每條一句、不依賴上下文；標記本身不能改。（測試 `改畫面檔時帶出 DESIGN.md 的速查`）
 - 這個套件不出貨任何 hook。hook 會在使用者的電腦上執行、也會對 agent 說話，所以它的程式碼要放在各專案自己的 repo 裡，經過那個專案的審核；升級套件不能悄悄改掉它。`examples/` 只放給專案複製的範例，不列在 `package.json` 的 `files` 裡。（測試 `套件不出貨 hook`）
-- 這個 repo 不放元件。等兩個專案真的要共用同一個元件時再加。
-- 不加執行時期的相依套件，字體除外。測試只用 Node 內建功能，不需要安裝。（CI 沒有安裝步驟，加了相依套件測試會失敗）
+- 兩個專案都在用的 UI 元件放在這個 repo 的 `components/`，只寫一份。只有一個專案用的留在那個專案。哪些做成元件、哪些留 CSS，寫在 `DESIGN.md` 的「元件」。（無自動檢查）
+- 在任何一個專案看到另一個專案已經有同樣的 UI，或同一串 class 在兩個專案各寫一次，要向使用者提出拉到這裡，不要各寫一份，也不要等使用者自己發現。（無自動檢查）
+- 功能的邏輯不放這裡，例如「近期提醒」怎麼分類。這裡只放畫面的元件和樣式。（無自動檢查）
+- 相依套件只允許這些，其他的要先問使用者：
+  - `dependencies`：兩個字體套件；元件用來組 class 的 `class-variance-authority`、`clsx`、`tailwind-merge`。
+  - `peerDependencies`：`react`、`react-dom`、`@base-ui/react`、`tailwindcss`，版本由使用的專案決定。
+  - `devDependencies`：只給元件測試用的 `vitest`、`@testing-library/react`、`@testing-library/user-event`、`jsdom`。
+  - 字體以外的這些套件，等第一個元件的 PR 才加進 `package.json`；在那之前這個 repo 的測試仍然不需要安裝。（無自動檢查）
+- 顏色、對比、hook 的檢查只用 Node 內建功能（`node --test`）。元件的測試用 Vitest 和 Testing Library。CI 的安裝步驟跟第一個元件一起加。（無自動檢查）
 - 這個 repo 是公開的：不放機密、email、本機路徑。（無自動檢查）
 
 ## 改動會影響使用的專案
-windows-discord-reminders 和 beanfun-launcher 鎖定 tag 安裝。改名或刪掉 token 是破壞性改動：要升版號，並在 PR 說明列出使用的專案要改什麼。只改顏色的值也要在兩個專案實際看過淺色和深色再發版。
+windows-discord-reminders 和 beanfun-launcher 鎖定 tag 安裝。改名或刪掉 token、改掉元件的名稱或 props、改變元件預設的樣子，都是破壞性改動：要升版號，並在 PR 說明列出使用的專案要改什麼。只改顏色的值也要在兩個專案實際看過淺色和深色再發版。
 
 ## 發版
 - 合併和打標籤都要使用者明確同意，兩件事分開問；說了「可以 merge」不等於可以發版。
