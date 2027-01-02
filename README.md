@@ -11,6 +11,8 @@ haohow123 的網頁與桌面 app 共用的 design system：顏色 token、表面
 | `tokens.css` | 顏色角色（淺色、深色各一個值）、主題切換、字體堆疊、圓角，以及給 Tailwind 和 shadcn 用的對應 |
 | `surfaces.css` | `.panel` 和 `.slot` 兩個表面，以及區塊標題 `.section-heading` |
 | `fonts.css` | 匯入打包的 Noto Sans TC 和 Oxanium |
+| `components/` | 共用的 React 元件，直接出 `.tsx` 原始碼。目前只有切換鈕 `segmented-radio` |
+| `components.css` | 讓專案的 Tailwind 掃到元件用的 class |
 | `DESIGN.md` | token 表達不了的規則和理由 |
 | `bin/check-colors.mjs` | 檢查元件裡有沒有直接寫顏色 |
 
@@ -30,6 +32,20 @@ npm install github:haohow123/design-language#v0.2.2
 @import "@haohow123/design-language/tokens.css";
 @import "@haohow123/design-language/surfaces.css";
 ```
+
+要用元件的話，CSS 入口再加一行，Tailwind 才會產生元件用到的 class：
+
+```css
+@import "@haohow123/design-language/components.css";
+```
+
+```tsx
+import { SegmentedRadio } from "@haohow123/design-language/components/segmented-radio"
+
+<SegmentedRadio name="range" aria-label="顯示範圍" size="sm" options={RANGES} value={range} onChange={setRange} />
+```
+
+元件需要 React 19。專案可以傳 `className` 小幅調整樣式，例如 `w-full` 讓它撐滿。
 
 `index.html` 的 `<head>` 要有：
 
