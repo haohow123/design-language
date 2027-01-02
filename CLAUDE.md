@@ -16,8 +16,8 @@
   - `dependencies`：兩個字體套件；元件用來組 class 的 `class-variance-authority`、`clsx`、`tailwind-merge`。
   - `peerDependencies`：`react`、`react-dom`、`@base-ui/react`、`tailwindcss`，版本由使用的專案決定。
   - `devDependencies`：只給元件測試用的 `vitest`、`@testing-library/react`、`@testing-library/user-event`、`jsdom`。
-  - 字體以外的這些套件，等第一個元件的 PR 才加進 `package.json`；在那之前這個 repo 的測試仍然不需要安裝。（無自動檢查）
-- 顏色、對比、hook 的檢查只用 Node 內建功能（`node --test`）。元件的測試用 Vitest 和 Testing Library。CI 的安裝步驟跟第一個元件一起加。（無自動檢查）
+  - 還沒有元件用到的（`@base-ui/react`、`tailwindcss`），等用到的那個元件再加。（無自動檢查）
+- 顏色、對比、hook 的檢查只用 Node 內建功能（`node --test`）。元件的測試用 Vitest 和 Testing Library，要先 `npm ci`；`npm test` 兩種都跑。（無自動檢查）
 - 這個 repo 是公開的：不放機密、email、本機路徑。（無自動檢查）
 
 ## 改動會影響使用的專案
