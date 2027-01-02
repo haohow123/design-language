@@ -1,6 +1,6 @@
 # design-language
 
-haohow123 的網頁與桌面 app 共用的 design system：顏色 token、表面樣式、字體、兩個專案共用的 React 元件，以及寫成文件的設計規則。
+haohow123 的網頁與桌面 app 共用的 design system：顏色 token、表面樣式、字體、專案共用的 React 元件，以及寫成文件的設計規則。
 
 元件還沒有寫，目前這個套件只有樣式和規則。
 
