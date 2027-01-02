@@ -13,7 +13,7 @@
 - 在專案裡實作的人或 agent 可以提出稿沒涵蓋的元件，但要不要放進這裡由設計和使用者決定；「設計」指在這個 repo 負責出稿和規則的人或 agent。在這個 repo 工作時，看到兩個專案各寫了一份同樣的 UI，要主動向使用者提出，不要等使用者自己發現。（無自動檢查）
 - 功能的邏輯不放這裡，例如「近期提醒」怎麼分類。這裡只放畫面的元件和樣式。（無自動檢查）
 - 相依套件只允許這些，其他的要先問使用者：
-  - `dependencies`：兩個字體套件；元件用來定樣式變化的 `class-variance-authority`。合併 class 的工具還沒定（兩個專案用的不一樣），等第一個需要它的元件前問使用者。
+  - `dependencies`：兩個字體套件；元件用來定樣式變化的 `class-variance-authority`，和合併 class 的 `clsx`、`tailwind-merge`。
   - `peerDependencies`：`react`、`react-dom`、`@base-ui/react`、`tailwindcss`，版本由使用的專案決定。
   - `devDependencies`：只給元件測試用的 `vitest`、`@testing-library/react`、`@testing-library/user-event`、`jsdom`。
   - 字體以外的這些套件，等第一個元件的 PR 才加進 `package.json`；在那之前這個 repo 的測試仍然不需要安裝。（無自動檢查）
