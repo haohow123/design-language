@@ -9,7 +9,7 @@ haohow123 的網頁與桌面 app 共用的 design system：顏色 token、表面
 | 檔案 | 用途 |
 |---|---|
 | `tokens.css` | 顏色角色（淺色、深色各一個值）、主題切換、字體堆疊、圓角，以及給 Tailwind 和 shadcn 用的對應 |
-| `surfaces.css` | `.panel` 和 `.slot` 兩個表面，以及區塊標題 `.section-heading` |
+| `surfaces.css` | `.panel` 和 `.slot` 兩個表面，區塊標題 `.section-heading`，以及文字樣式 `.body-text`、`.item-name`、`.caption-text`、`.date-label` |
 | `fonts.css` | 匯入打包的 Noto Sans TC 和 Oxanium |
 | `components/` | 共用的 React 元件，直接出 `.tsx` 原始碼。目前只有切換鈕 `segmented-radio` |
 | `components.css` | 讓專案的 Tailwind 掃到元件用的 class |
