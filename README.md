@@ -11,7 +11,7 @@ haohow123 的網頁與桌面 app 共用的 design system：顏色 token、表面
 | 檔案 | 用途 |
 |---|---|
 | `tokens.css` | 顏色角色（淺色、深色各一個值）、主題切換、字體堆疊、圓角，以及給 Tailwind 和 shadcn 用的對應 |
-| `surfaces.css` | `.panel` 和 `.slot` 兩個表面 |
+| `surfaces.css` | `.panel` 和 `.slot` 兩個表面，以及區塊標題 `.section-heading` |
 | `fonts.css` | 匯入打包的 Noto Sans TC 和 Oxanium |
 | `DESIGN.md` | token 表達不了的規則和理由 |
 | `bin/check-colors.mjs` | 檢查元件裡有沒有直接寫顏色 |
