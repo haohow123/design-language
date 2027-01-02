@@ -11,7 +11,7 @@ haohow123 的網頁與桌面 app 共用的 design system：顏色 token、表面
 | `tokens.css` | 顏色角色（淺色、深色各一個值）、主題切換、字體堆疊、圓角，以及給 Tailwind 和 shadcn 用的對應 |
 | `surfaces.css` | `.panel` 和 `.slot` 兩個表面，區塊標題 `.section-heading`，以及文字樣式 `.body-text`、`.item-name`、`.caption-text`、`.date-label` |
 | `fonts.css` | 匯入打包的 Noto Sans TC 和 Oxanium |
-| `components/` | 共用的 React 元件，直接出 `.tsx` 原始碼。目前只有切換鈕 `segmented-radio` |
+| `components/` | 共用的 React 元件，直接出 `.tsx` 原始碼。目前有切換鈕 `segmented-radio` 和狀態標籤 `status-badge` |
 | `components.css` | 讓專案的 Tailwind 掃到元件用的 class |
 | `DESIGN.md` | token 表達不了的規則和理由 |
 | `bin/check-colors.mjs` | 檢查元件裡有沒有直接寫顏色 |
@@ -41,8 +41,10 @@ npm install github:haohow123/design-language#v0.2.2
 
 ```tsx
 import { SegmentedRadio } from "@haohow123/design-language/components/segmented-radio"
+import { StatusBadge } from "@haohow123/design-language/components/status-badge"
 
 <SegmentedRadio name="range" aria-label="顯示範圍" size="sm" options={RANGES} value={range} onChange={setRange} />
+<StatusBadge tone="warning">明天結束</StatusBadge>
 ```
 
 元件需要 React 19。專案可以傳 `className` 小幅調整樣式，例如 `w-full` 讓它撐滿。
