@@ -74,6 +74,24 @@ it("小尺寸只改大小，選中的顏色跟預設尺寸一樣", () => {
   expect(small.firstElementChild!.className).toContain("text-xs")
 })
 
+it("其餘屬性傳到外層，說明文字接得上", () => {
+  render(
+    <>
+      <SegmentedRadio name="kind" aria-label="種類" aria-describedby="hint" data-testid="kind" options={RANGES} value="near" onChange={() => {}} />
+      <p id="hint">只影響這一頁</p>
+    </>,
+  )
+  const group = screen.getByRole("radiogroup", { name: "種類", description: "只影響這一頁" })
+  expect(group.getAttribute("data-testid")).toBe("kind")
+})
+
+it("停用的選項滑過去沒有底色", () => {
+  const { container } = render(<Range />)
+  const classes = [...container.querySelector("label")!.classList]
+  expect(classes).toContain("not-has-disabled:hover:bg-hover")
+  expect(classes).not.toContain("hover:bg-hover")
+})
+
 it("專案傳的 className 加在外層", () => {
   const { container } = render(<Range className="w-full" />)
   expect(container.firstElementChild!.className).toContain("w-full")
