@@ -35,6 +35,16 @@ windows-discord-reminders 和 beanfun-launcher 鎖定 tag 安裝。改名或刪�
 - 文件、測試名稱、給使用者看的訊息用繁體中文；程式裡的名稱、commit、PR 用英文。
 - 換行一律 LF（`.gitattributes`）。
 
+## 寫元件的慣例
+第一個元件是 `components/segmented-radio.tsx`，之後的元件照它寫。（無自動檢查）
+- class 一律用 `components/cn.ts` 的 `cn` 合併，專案傳的要放最後，才蓋得過預設。
+- 最外層的樣式入口是 `className`；裡面的部位用 `classNames`，一個部位一個鍵（`classNames={{ option }}`），不要一個部位開一個 prop。
+- 每個部位加 `data-slot`，最外層是元件名，裡面是「元件名-部位」，專案的 CSS 才選得到。
+- 樣式種類和尺寸用 `class-variance-authority` 的 `cva` 定義，不手寫對照表。尺寸只改大小，不換顏色。
+- 其餘屬性（`id`、`aria-*`、`data-*`）傳到最外層。
+- 需要名稱的控制項，型別要強制給 `aria-label` 或 `aria-labelledby`。
+- 每個元件要有測試：行為、鍵盤、`className` 和 `classNames` 蓋得過預設。
+
 ## Git 與 PR
 GitHub Flow。main 有分支保護，所有修改都透過 PR。
 

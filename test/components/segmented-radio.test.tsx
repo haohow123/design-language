@@ -11,7 +11,7 @@ const RANGES = [
   { value: "all", label: "全部" },
 ] as const
 
-function Range({ onChange = () => {}, ...props }: { onChange?: (value: string) => void; size?: "default" | "sm"; className?: string }) {
+function Range({ onChange = () => {}, ...props }: { onChange?: (value: string) => void; size?: "default" | "sm"; className?: string; classNames?: { option?: string } }) {
   const [value, setValue] = useState<"near" | "all">("near")
   return (
     <SegmentedRadio
@@ -70,7 +70,7 @@ it("小尺寸只改大小，選中的顏色跟預設尺寸一樣", () => {
   const { container: small } = render(<Range size="sm" />)
   const colours = (root: HTMLElement) => [...root.querySelector("label")!.classList].filter((name) => /selected|highlight|hover/.test(name)).sort()
   expect(colours(small)).toEqual(colours(normal))
-  expect(small.querySelector("label")!.className).toContain("h-[18px]")
+  expect(small.firstElementChild!.className).toContain("h-6")
   expect(small.firstElementChild!.className).toContain("text-xs")
 })
 
@@ -92,8 +92,26 @@ it("停用的選項滑過去沒有底色", () => {
   expect(classes).not.toContain("hover:bg-hover")
 })
 
-it("專案傳的 className 加在外層", () => {
-  const { container } = render(<Range className="w-full" />)
-  expect(container.firstElementChild!.className).toContain("w-full")
-  expect(container.firstElementChild!.className).toContain("bg-slot")
+it("專案傳的 className 加在外層，跟預設同一類的只留專案的", () => {
+  const { container } = render(<Range className="w-full gap-3 rounded-none" />)
+  const classes = [...container.firstElementChild!.classList]
+  expect(classes).toEqual(expect.arrayContaining(["w-full", "gap-3", "rounded-none", "bg-slot"]))
+  expect(classes).not.toContain("gap-1")
+  expect(classes).not.toContain("rounded-lg")
+})
+
+it("classNames.option 加在每一格，同樣蓋得過預設", () => {
+  const { container } = render(<Range classNames={{ option: "px-5 font-normal" }} />)
+  for (const label of container.querySelectorAll("label")) {
+    const classes = [...label.classList]
+    expect(classes).toEqual(expect.arrayContaining(["px-5", "font-normal", "has-checked:bg-selected"]))
+    expect(classes).not.toContain("px-3")
+    expect(classes).not.toContain("font-medium")
+  }
+})
+
+it("每個部位有 data-slot，專案的 CSS 選得到", () => {
+  const { container } = render(<Range />)
+  expect(container.querySelectorAll('[data-slot="segmented-radio"]').length).toBe(1)
+  expect(container.querySelectorAll('[data-slot="segmented-radio-option"]').length).toBe(2)
 })
