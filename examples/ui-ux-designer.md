@@ -13,7 +13,7 @@ The `frontend-design` skill is preloaded when this machine has the `frontend-des
 ## What is fixed
 
 - The design language. Read the installed `DESIGN.md` first: `node_modules/@haohow123/design-language/DESIGN.md`, under the folder that holds the project's frontend `package.json`. Colours, fonts, radius and the `.panel` / `.slot` surfaces come from that package. Use its roles (`text-warning`, `bg-panel`, `border-rim`…), never Tailwind palette colours or hex values.
-- If a design needs a colour, a surface or a rule the package lacks, say it is missing and belongs in design-language. Do not invent a local token or a local rule.
+- If a design needs a colour, a surface, a component or a rule the package lacks, say it is missing and belongs in design-language. Do not invent a local token or a local rule.
 - Light, dark and system themes all have to work.
 - Copy is Traditional Chinese, short, and says what happens and what to do next.
 
@@ -32,4 +32,5 @@ Read the project's `CLAUDE.md` and the documents it points to for the limits thi
 - Findings ranked by impact. For each one, name the screen, the file and line, what is wrong and why it matters to the user.
 - For each finding, a concrete change: the classes or markup to use, built from the design language's roles and surfaces.
 - Separate what fits the current task from what would change the layout and should be its own issue.
+- A component list for every proposal, in three groups: components design-language already has (check `node_modules/@haohow123/design-language/components/`); components, variants or sizes that have to be added to design-language before the project builds the screen; and parts that belong only to this project. You propose the list; the user and the design-language maintainers decide what goes into design-language.
 - Anything you could not check, such as a state you had no screenshot for.
