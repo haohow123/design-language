@@ -11,6 +11,12 @@ it("面板不在自己的範圍外畫東西，邊緣才對得齊同一欄的其�
   assert.doesNotMatch(panel, /outline/)
 })
 
+it("區塊標題的標記線用 brand-rim，字維持一般文字色", () => {
+  const heading = /\.section-heading \{([^}]*)\}/.exec(css)[1]
+  assert.match(heading, /border-left: 4px solid var\(--brand-rim\);/)
+  assert.doesNotMatch(heading, /(?<!-)color:/)
+})
+
 it("輸入格的焦點框是不透明的，而且元件寫了 outline-none 也還在", () => {
   const focus = /\.slot:focus-within \{([^}]*)\}/.exec(css)[1]
   assert.match(focus, /box-shadow:[^;]*0 0 0 2px var\(--highlight\);/)
