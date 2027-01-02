@@ -34,4 +34,29 @@
     line-height: 1.25rem;
     font-weight: 600;
   }
+
+  .body-text {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .item-name {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+  }
+
+  .caption-text {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--text-dim);
+  }
+
+  .date-label {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
 }
