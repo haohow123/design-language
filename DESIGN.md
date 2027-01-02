@@ -8,7 +8,7 @@ haohow123 的網頁與桌面 app 共用的設計規則，是 design system 的�
 - 顏色只用 `tokens.css` 的角色（`text-warning`、`bg-brand`、`border-rim`…），元件裡不直接寫 Tailwind 色票或色碼。缺角色就到 design-language 加，不要在專案裡自己定。
 - 淺色、深色、跟隨系統三種都要能用。顏色用 `light-dark()` 的 token 切換，不在元件裡為顏色寫 `dark:`；唯一的例外是蓋過 shadcn 元件自帶的 `dark:`，這時淺色和深色寫同一個角色（`bg-slot dark:bg-slot`）。
 - 填滿的橘色只給主要按鈕：`border-brand-rim bg-brand text-on-brand hover:bg-brand-hover`。橘色不當文字顏色；要強調文字、連結底線用藍色的 `highlight`。
-- 橘色的線（`border-brand-rim`）只用在兩處：主要按鈕的框線，和面板裡區塊小標題左邊的標記線（`border-l-4 border-brand-rim pl-2 text-sm font-semibold`，字維持一般文字色）。面板裡第一層的區塊才加；面板標題、對話框標題、表單的群組標題、區塊裡更小的分類不加。
+- 橘色的線（`border-brand-rim`）只用在兩處：主要按鈕的框線，和面板裡區塊小標題左邊的標記線（在標題上加 `section-heading` 這個 class，字維持一般文字色）。面板裡第一層的區塊才加；面板標題、對話框標題、表單的群組標題、區塊裡更小的分類不加。
 - 焦點用外框，已選取用實心填色（`bg-selected text-on-selected`）。外框要不透明（`outline-2 outline-offset-2 outline-highlight`），兩者不能長得一樣。
 - 按完會留下狀態的（切換鈕、勾選框）是選取，用藍色的 `selected`；做完就結束的是按鈕。已選取不用橘色，也不用淡底。
 - 狀態不能只靠底色或陰影表示，Windows 的對比佈景主題會把兩者都拿掉。已選取用 `bg-selected`、焦點用 `:focus-visible`，design-language 已經處理好；自己做的狀態要另外加框線、圖示或文字。
@@ -118,6 +118,8 @@ shadcn 的角色（`background`、`primary`、`muted`、`border`、`ring`…）�
 - `.slot`：輸入格。比面板凹一階，框線用 `rim-strong`；焦點在裡面時框線變 `highlight` 並在外面加一圈不透明的 2px。這一圈用 `box-shadow` 畫，因為 shadcn 的輸入元件帶著 `outline-none`。
 
 只換 token 能讓兩個 app 是同一個色系；要看起來是同一家的產品，面板和輸入格也要用同一份。
+
+同一個檔案還有區塊標題 `.section-heading`：左邊一條橘色標記線，字是一般文字色。它只有一種樣子，做成 class 才能套在任何層級的標題上。什麼時候加標記線寫在「顏色」。
 
 ## 元件
 
